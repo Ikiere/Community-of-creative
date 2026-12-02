@@ -93,17 +93,21 @@ export function ResponsivePhoto({
   showCaption = false,
   captionText,
 }: ResponsivePhotoProps) {
+  const resolvedSrc = photo.localSrc ?? buildUnsplashSrc(photo.baseUrl, priority ? 1200 : 900);
+  const resolvedSrcSet = photo.localSrc ? undefined : buildUnsplashSrcSet(photo.baseUrl);
+  const positionClass = photo.objectPosition === 'top' ? 'object-top' : 'object-center';
+
   return (
     <figure className={`group relative overflow-hidden bg-[var(--color-surface)] ${aspectClassName} ${className}`}>
       <img
-        src={buildUnsplashSrc(photo.baseUrl, priority ? 1200 : 900)}
-        srcSet={buildUnsplashSrcSet(photo.baseUrl)}
-        sizes={sizes}
+        src={resolvedSrc}
+        srcSet={resolvedSrcSet}
+        sizes={resolvedSrcSet ? sizes : undefined}
         alt={photo.alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
-        className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${imgClassName}`}
+        className={`h-full w-full object-cover ${positionClass} transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${imgClassName}`}
       />
       {showCaption ? (
         <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 pb-3 pt-10">

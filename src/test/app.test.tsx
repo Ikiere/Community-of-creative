@@ -108,6 +108,13 @@ describe('Community of Creatives redesigned pages and routing', () => {
     expect(screen.getByRole('link', { name: /WhatsApp Chat/i })).toBeInTheDocument();
   });
 
+  it('renders the uploaded Minister GUC portrait on the Join Our Community page', () => {
+    renderAtRoute('/join');
+    const portrait = screen.getByRole('img', { name: /Minister GUC/i });
+    expect(portrait).toBeInTheDocument();
+    expect(portrait.getAttribute('src')).toContain('guc-portrait');
+  });
+
   it('renders NotFoundPage for unknown routes', () => {
     renderAtRoute('/unknown-route');
     expect(screen.getByRole('heading', { level: 1, name: /This Page Doesn/i })).toBeInTheDocument();

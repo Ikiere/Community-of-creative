@@ -1,9 +1,13 @@
+import gucPortraitUrl from '../assets/guc-portrait.jpg';
+
 export interface PhotoAsset {
   id: string;
   baseUrl: string;
+  localSrc?: string;
   alt: string;
   disciplineLabel: string;
   aspectHint?: 'portrait' | 'landscape' | 'square';
+  objectPosition?: 'center' | 'top';
 }
 
 export function buildUnsplashSrc(baseUrl: string, width = 900, quality = 80): string {
@@ -170,6 +174,15 @@ export const CREATIVE_PHOTOS = {
     alt: 'Sunlit creative collective table ready for collaboration and mentoring sessions',
     disciplineLabel: 'Collective Studio',
     aspectHint: 'landscape',
+  },
+  gucPortrait: {
+    id: 'guc-portrait',
+    baseUrl: gucPortraitUrl,
+    localSrc: gucPortraitUrl,
+    alt: 'Nigerian gospel artist Minister GUC portrait in a tailored teal suit',
+    disciplineLabel: 'Music & Inspiration',
+    aspectHint: 'portrait',
+    objectPosition: 'top',
   },
 } as const satisfies Record<string, PhotoAsset>;
 
