@@ -49,14 +49,16 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     await user.click(screen.getByRole('button', { name: /Continue/i }));
 
     // Step 3: Your Story
-    await user.type(
-      screen.getByLabelText(/8\. Why would you like to join Community of Creatives\?/i),
-      'To connect, collaborate, and grow with fellow designers.'
+    const whyJoinInput = screen.getByLabelText(
+      /8\. Why would you like to join Community of Creatives\?/i
     );
+    await user.click(whyJoinInput);
+    await user.paste('To connect, collaborate, and grow with fellow designers.');
     const portfolioInput = screen.getByLabelText(
       /9\. Please share a link to your portfolio or social media page/i
     );
-    await user.type(portfolioInput, 'javascript:alert(1)');
+    await user.click(portfolioInput);
+    await user.paste('javascript:alert(1)');
     await user.click(screen.getByRole('button', { name: /Review Answers/i }));
 
     const alert = screen.getByRole('alert');
@@ -65,7 +67,8 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     ).toBeInTheDocument();
 
     await user.clear(portfolioInput);
-    await user.type(portfolioInput, 'https://ada.design');
+    await user.click(portfolioInput);
+    await user.paste('https://ada.design');
     await user.click(screen.getByRole('button', { name: /Review Answers/i }));
 
     // Step 4: Review Screen

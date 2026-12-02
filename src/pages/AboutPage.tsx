@@ -13,7 +13,6 @@ export function AboutPage() {
       <EditorialPageHero
         eyebrow={ABOUT_CONTENT.title}
         headline={ABOUT_CONTENT.subtitle}
-        italicEmphasis="Together."
         paragraphs={ABOUT_CONTENT.whoWeAre}
         photo={CREATIVE_PHOTOS.tailoringStudio}
         theme="dark"

@@ -79,11 +79,14 @@ export function JoinPage() {
           <EditorialReveal>
             <div className="mb-10 text-center">
               <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[var(--color-silver)]">
-                Take the Next Step
+                Membership Registration
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold text-[var(--color-platinum)] sm:text-4xl">
-                Complete Your Membership Registration
+                {JOIN_CONTENT.nextStepTitle}
               </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-base text-[var(--color-text-secondary)]">
+                {JOIN_CONTENT.nextStepBody}
+              </p>
             </div>
           </EditorialReveal>
 

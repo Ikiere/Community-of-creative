@@ -19,8 +19,9 @@ describe('Community of Creatives redesigned pages and routing', () => {
       screen.getByRole('heading', { level: 1, name: /YOUR CREATIVITY HAS A PLACE HERE!/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/A COMMUNITY BUILT FOR CREATIVITY, CONNECTION AND GROWTH\./i)
+      screen.getByText(/Join Our Community and Let Your Creativity Make an Impact!/i)
     ).toBeInTheDocument();
+    expect(screen.getByText(/A COMMUNITY BUILT FOR CREATIVITY, CONNECTION AND GROWTH\./i)).toBeInTheDocument();
     expect(screen.getByText(/DIFFERENT TALENTS\. ONE COMMUNITY\./i)).toBeInTheDocument();
     expect(screen.getByText(/WE BELIEVE EVERY CREATIVE DESERVES A PLACE TO GROW\./i)).toBeInTheDocument();
     expect(screen.getByText(/YOUR TALENT HAS POTENTIAL\. LET'S DEVELOP IT\./i)).toBeInTheDocument();
@@ -41,13 +42,13 @@ describe('Community of Creatives redesigned pages and routing', () => {
   it('renders all 8 redesigned routes cleanly', () => {
     const routes: Array<{ path: string; heading: RegExp }> = [
       { path: '/', heading: /YOUR CREATIVITY HAS A PLACE HERE!/i },
-      { path: '/about', heading: /Who We Are/i },
-      { path: '/creatives', heading: /DISCOVERING AND CONNECTING CREATIVE TALENTS\./i },
-      { path: '/training', heading: /DEVELOPING SKILLS\. BUILDING CAPACITY\. EMPOWERING CREATIVES\./i },
-      { path: '/opportunities', heading: /CONNECTING TALENT TO POSSIBILITIES\./i },
-      { path: '/events', heading: /BRINGING CREATIVE MINDS TOGETHER\./i },
-      { path: '/join', heading: /BECOME A MEMBER OF COMMUNITY OF CREATIVES!/i },
-      { path: '/contact', heading: /LET'S CONNECT!/i },
+      { path: '/about', heading: /^Who We Are$/i },
+      { path: '/creatives', heading: /Discovering and Connecting Creative Talents/i },
+      { path: '/training', heading: /Developing Skills\. Building Capacity\. Empowering Creatives\./i },
+      { path: '/opportunities', heading: /Connecting Talent to Possibilities/i },
+      { path: '/events', heading: /Bringing Creative Minds Together/i },
+      { path: '/join', heading: /Become a Member of Community of Creatives!/i },
+      { path: '/contact', heading: /Let's Connect!/i },
     ];
 
     for (const { path, heading } of routes) {

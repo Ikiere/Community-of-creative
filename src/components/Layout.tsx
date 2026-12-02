@@ -99,7 +99,7 @@ export function Layout({ children }: LayoutProps) {
               >
                 {({ isActive }) => (
                   <>
-                    <span>{item.label}</span>
+                    <span>{item.shortLabel ?? item.label}</span>
                     {isActive ? (
                       <span
                         aria-hidden="true"
@@ -121,7 +121,7 @@ export function Layout({ children }: LayoutProps) {
                 }`
               }
             >
-              <span>Join Community</span>
+              <span>Join Our Community</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </NavLink>
           </nav>
@@ -197,7 +197,7 @@ export function Layout({ children }: LayoutProps) {
                     to="/join"
                     className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-platinum)] hover:bg-[var(--color-accent-hover)]"
                   >
-                    <span>Join Community</span>
+                    <span>Join Our Community</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </NavLink>
                 </div>
@@ -235,7 +235,7 @@ export function Layout({ children }: LayoutProps) {
                   to="/join"
                   className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-platinum)] transition-colors duration-200 hover:bg-[var(--color-accent-hover)]"
                 >
-                  <span>Join Community</span>
+                  <span>Join Our Community</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -246,7 +246,7 @@ export function Layout({ children }: LayoutProps) {
                 Navigation
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
-                {[...NAV_ITEMS, { label: 'Join Community', to: '/join' }].map((item) => (
+                {[...NAV_ITEMS.slice(0, 6), { label: 'Join Our Community', to: '/join' }, NAV_ITEMS[6]].map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}

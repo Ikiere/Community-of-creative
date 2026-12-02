@@ -155,10 +155,10 @@ export function HomePage() {
             <div className="lg:col-span-5">
               <EditorialReveal>
                 <p className="text-xs font-bold tracking-[0.2em] uppercase text-[var(--color-accent)]">
-                  What We Do
+                  {HOME_CONTENT.whatWeDoHeading}
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] text-[var(--color-ink)] sm:text-4xl">
-                  {HOME_CONTENT.whatWeDoHeading}
+                  {HOME_CONTENT.whatWeDoSubheading}
                 </h2>
                 <div className="mt-8">
                   <ParallaxFrame className="rounded-2xl" offset={16}>
@@ -473,7 +473,7 @@ export function HomePage() {
       </section>
 
       {/* 8. JOIN THE COMMUNITY */}
-      <EditorialCtaBand />
+      <EditorialCtaBand headline={HOME_CONTENT.closingCallout} />
     </>
   );
 }

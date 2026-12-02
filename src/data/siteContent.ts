@@ -203,10 +203,10 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Our Creatives', to: '/creatives' },
-  { label: 'Training', to: '/training' },
+  { label: 'Training and Empowerment', shortLabel: 'Training', to: '/training' },
   { label: 'Opportunities', to: '/opportunities' },
   { label: 'Events', to: '/events' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Contact Us', shortLabel: 'Contact', to: '/contact' },
 ];
 
 export const HERO_COLLAGE_PHOTOS: PhotoAsset[] = [
@@ -225,7 +225,8 @@ export const HOME_CONTENT = {
     'Community of Creatives is a platform established to discover, connect, develop and empower creative individuals. We bring creatives together to share ideas, showcase their talents, build meaningful relationships and access opportunities that support their personal and professional growth.',
     'Whether you are an established creative or just starting your journey, there is a place for you here.',
   ],
-  whatWeDoHeading: 'A COMMUNITY BUILT FOR CREATIVITY, CONNECTION AND GROWTH.',
+  whatWeDoHeading: 'What We Do',
+  whatWeDoSubheading: 'A COMMUNITY BUILT FOR CREATIVITY, CONNECTION AND GROWTH.',
   whatWeDoItems: [
     {
       title: 'Discover and connect creative talents.',
@@ -252,6 +253,7 @@ export const HOME_CONTENT = {
       detail: 'Hosting exhibitions, conferences, showcases, and community gatherings.',
     },
   ],
+  closingCallout: 'Join Our Community and Let Your Creativity Make an Impact!',
   exploreFieldsHeading: 'DIFFERENT TALENTS. ONE COMMUNITY.',
   ourPurposeHeading: 'WE BELIEVE EVERY CREATIVE DESERVES A PLACE TO GROW.',
   ourPurposeText: [
@@ -284,18 +286,19 @@ export const ABOUT_CONTENT = {
     'To discover, connect, develop and empower creative talents through training, collaboration, exposure and access to opportunities, building a supportive community where creativity can thrive.',
   coreValuesTitle: 'Our Core Values',
   coreValues: [
-    'Creativity and Innovation.',
-    'Collaboration and Teamwork.',
-    'Excellence and Professionalism.',
-    'Growth and Development.',
-    'Inclusiveness and Community.',
-    'Integrity and Impact.',
+    'Creativity and Innovation',
+    'Collaboration and Teamwork',
+    'Excellence and Professionalism',
+    'Growth and Development',
+    'Inclusiveness and Community',
+    'Integrity and Impact',
   ],
 } as const;
 
 export const CREATIVES_CONTENT = {
   title: 'Our Creatives',
-  heading: 'DISCOVERING AND CONNECTING CREATIVE TALENTS.',
+  heading: 'Discovering and Connecting Creative Talents',
+  listHeading: 'Our creative categories include:',
   intro:
     'Community of Creatives welcomes individuals across different creative fields. We believe that every talent deserves recognition, development and the opportunity to grow.',
   closing: 'Whatever your creative field, you are welcome to be part of our community.',
@@ -460,12 +463,12 @@ export const CREATIVE_CATEGORIES: CreativeCategory[] = [
 
 export const TRAINING_CONTENT = {
   title: 'Training and Empowerment',
-  heading: 'DEVELOPING SKILLS. BUILDING CAPACITY. EMPOWERING CREATIVES.',
+  heading: 'Developing Skills. Building Capacity. Empowering Creatives.',
   intro: [
     'At Community of Creatives, we believe that creativity grows through continuous learning, practice and exposure.',
     'Our training and empowerment initiatives are designed to help members improve their skills, discover new possibilities and become more confident and productive in their creative fields.',
   ],
-  focusTitle: 'Areas of focus',
+  focusTitle: 'Our areas of focus include:',
   focusAreas: [
     'Creative skills development.',
     'Practical workshops and training.',
@@ -481,12 +484,12 @@ export const TRAINING_CONTENT = {
 
 export const OPPORTUNITIES_CONTENT = {
   title: 'Opportunities',
-  heading: 'CONNECTING TALENT TO POSSIBILITIES.',
+  heading: 'Connecting Talent to Possibilities',
   intro: [
     'We believe that creative individuals deserve access to opportunities where their talents can be recognised, developed and rewarded.',
     'Community of Creatives seeks to connect members to opportunities that support their growth and professional advancement.',
   ],
-  categoriesTitle: 'Opportunity categories',
+  categoriesTitle: 'These include:',
   items: [
     {
       title: 'Job and career opportunities.',
@@ -525,10 +528,10 @@ export const OPPORTUNITIES_CONTENT = {
 
 export const EVENTS_CONTENT = {
   title: 'Events',
-  heading: 'BRINGING CREATIVE MINDS TOGETHER.',
+  heading: 'Bringing Creative Minds Together',
   intro:
     'Community of Creatives organises and supports activities that bring creative individuals together to learn, connect, share ideas and showcase their talents.',
-  listTitle: 'Events include',
+  listTitle: 'Our events and programmes may include:',
   items: [
     {
       title: 'Creative conferences and summits.',
@@ -575,7 +578,7 @@ export const EVENTS_CONTENT = {
 
 export const JOIN_CONTENT = {
   title: 'Join Our Community',
-  heading: 'BECOME A MEMBER OF COMMUNITY OF CREATIVES!',
+  heading: 'Become a Member of Community of Creatives!',
   intro: [
     'Are you passionate about creativity? Do you have a talent, skill or idea you want to develop, share or turn into an opportunity?',
     'Then you belong here!',
@@ -591,6 +594,9 @@ export const JOIN_CONTENT = {
     'Participate in projects, events and collaborations.',
     'Learn, grow and develop your creative potential.',
   ],
+  nextStepTitle: 'Take the Next Step',
+  nextStepBody:
+    'Complete our membership registration form and become part of a community where your creativity is valued.',
 } as const;
 
 export const REGISTRATION_FORM_CONTENT = {
@@ -644,13 +650,13 @@ export const REGISTRATION_FORM_CONTENT = {
 
 export const CONTACT_CONTENT = {
   title: 'Contact Us',
-  heading: "LET'S CONNECT!",
+  heading: "Let's Connect!",
   intro: [
     'We would love to hear from you.',
     'Whether you have a question, partnership proposal, opportunity, suggestion or simply want to learn more about Community of Creatives, feel free to reach out to us.',
   ],
-  connectTitle: 'Partnerships & Collaborations',
+  connectTitle: 'Connect With Us',
   connectBody:
     'Community of Creatives is open to collaborations, partnerships, sponsorships and conversations that promote creativity, talent development and empowerment.',
-  tagline: 'YOUR CREATIVITY HAS A PLACE HERE!',
+  tagline: 'Your Creativity Has a Place Here!',
 } as const;

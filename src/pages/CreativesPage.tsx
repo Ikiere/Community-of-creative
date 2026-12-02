@@ -78,7 +78,7 @@ export function CreativesPage() {
                 Creative Directory
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold text-[var(--color-ink)] sm:text-3xl">
-                Ten Creative Fields. One Community.
+                {CREATIVES_CONTENT.listHeading}
               </h2>
               <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
                 Showing {filteredCategories.length} of {CREATIVE_CATEGORIES.length} categories
