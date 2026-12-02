@@ -41,21 +41,27 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     await user.click(screen.getByRole('button', { name: /Continue/i }));
 
     // Step 2: Creative Practice
+    const categorySelect = screen.getByLabelText(/5\. What is your Creative Category\?/i);
+    expect(categorySelect).toBeInTheDocument();
+    expect(categorySelect.tagName).toBe('SELECT');
+    await user.click(screen.getByRole('button', { name: /Continue/i }));
     expect(
-      screen.getByText(/5\. What is your creative category\?/i)
+      within(screen.getByRole('alert')).getByText(/Please select your creative category\./i)
     ).toBeInTheDocument();
-    await user.click(
-      screen.getByLabelText(/App and Software Developers, Web Designers, Product Designers/i)
-    );
+
+    await user.selectOptions(categorySelect, 'Product Designer');
     await user.click(screen.getByLabelText(/Membership and Registration/i));
     await user.click(screen.getByRole('button', { name: /Continue/i }));
 
     // Step 3: Your Story
-    const whyJoinInput = screen.getByLabelText(
-      /8\. Why would you like to join Community of Creatives\?/i
-    );
-    await user.click(whyJoinInput);
-    await user.paste('To connect, collaborate, and grow with fellow designers.');
+    await user.click(screen.getByRole('button', { name: /Review Answers/i }));
+    expect(
+      within(screen.getByRole('alert')).getByText(
+        /Please select why you would like to join Community of Creatives\./i
+      )
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('radio', { name: /Discover and connect creative talents\./i }));
     const portfolioInput = screen.getByLabelText(
       /9\. Please share a link to your portfolio or social media page/i
     );
@@ -76,6 +82,8 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     // Step 4: Review Screen
     expect(screen.getByRole('heading', { name: /Review Your Answers/i })).toBeInTheDocument();
     expect(screen.getByText('Ada Creative')).toBeInTheDocument();
+    expect(screen.getByText('Product Designer')).toBeInTheDocument();
+    expect(screen.getByText('Discover and connect creative talents.')).toBeInTheDocument();
     expect(screen.getByText('https://ada.design')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Submit Registration/i }));
@@ -98,7 +106,15 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     await user.click(screen.getByRole('button', { name: /View All 10 Questions/i }));
 
     expect(screen.getByLabelText(/1\. What is your full name\?/i)).toBeInTheDocument();
-    expect(screen.getByText(/5\. What is your creative category\?/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/5\. What is your Creative Category\?/i).tagName).toBe('SELECT');
+    expect(
+      screen.getByRole('group', { name: /8\. Why would you like to join Community of Creatives\?/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('radio', {
+        name: /06.*Organise creative programmes, events and initiatives\./i,
+      })
+    ).toBeInTheDocument();
     expect(
       screen.getByLabelText(/10\. Briefly tell us about yourself and your creative experience\./i)
     ).toBeInTheDocument();

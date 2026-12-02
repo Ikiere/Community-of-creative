@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Edit3,
   Info,
@@ -19,7 +20,7 @@ export interface RegistrationFormState {
   phone: string;
   email: string;
   location: string;
-  creativeCategories: string[];
+  creativeCategory: string;
   otherSkills: string;
   connectTopics: string[];
   whyJoin: string;
@@ -30,7 +31,7 @@ export interface RegistrationFormState {
 type FormErrors = Partial<Record<keyof RegistrationFormState, string>>;
 
 interface RegistrationFormProps {
-  initialCategories?: string[];
+  initialCategory?: string;
 }
 
 const INITIAL_STATE: RegistrationFormState = {
@@ -38,7 +39,7 @@ const INITIAL_STATE: RegistrationFormState = {
   phone: '',
   email: '',
   location: '',
-  creativeCategories: [],
+  creativeCategory: '',
   otherSkills: '',
   connectTopics: [],
   whyJoin: '',
@@ -88,8 +89,8 @@ export function validateStep(step: number, values: RegistrationFormState): FormE
   }
 
   if (step === 2 || step === 0) {
-    if (values.creativeCategories.length === 0) {
-      errors.creativeCategories = 'Please select at least one creative category.';
+    if (!values.creativeCategory.trim()) {
+      errors.creativeCategory = 'Please select your creative category.';
     }
     if (values.connectTopics.length === 0) {
       errors.connectTopics = 'Please select at least one area you would like to connect about.';
@@ -98,7 +99,7 @@ export function validateStep(step: number, values: RegistrationFormState): FormE
 
   if (step === 3 || step === 0) {
     if (!values.whyJoin.trim()) {
-      errors.whyJoin = 'Please tell us why you would like to join Community of Creatives.';
+      errors.whyJoin = 'Please select why you would like to join Community of Creatives.';
     }
     const trimmedPortfolio = values.portfolioLink.trim();
     if (trimmedPortfolio && !isValidHttpUrl(trimmedPortfolio)) {
@@ -122,7 +123,7 @@ function formatRegistrationSummary(values: RegistrationFormState): string {
     `${q.phone}\n${values.phone.trim()}`,
     `${q.email}\n${values.email.trim()}`,
     `${q.location}\n${values.location.trim()}`,
-    `${q.creativeCategories}\n- ${values.creativeCategories.join('\n- ')}`,
+    `${q.creativeCategory}\n${values.creativeCategory.trim()}`,
     `${q.otherSkills}\n${values.otherSkills.trim() || 'Not provided'}`,
     `${q.connectTopics}\n- ${values.connectTopics.join('\n- ')}`,
     `${q.whyJoin}\n${values.whyJoin.trim()}`,
@@ -147,7 +148,7 @@ async function submitToConfiguredEndpoint(values: RegistrationFormState): Promis
     mapField(googleFormEntries.phone, values.phone.trim());
     mapField(googleFormEntries.email, values.email.trim());
     mapField(googleFormEntries.location, values.location.trim());
-    values.creativeCategories.forEach((item) => mapField(googleFormEntries.creativeCategories, item));
+    mapField(googleFormEntries.creativeCategories, values.creativeCategory.trim());
     mapField(googleFormEntries.otherSkills, values.otherSkills.trim());
     values.connectTopics.forEach((item) => mapField(googleFormEntries.connectTopics, item));
     mapField(googleFormEntries.whyJoin, values.whyJoin.trim());
@@ -176,11 +177,11 @@ async function submitToConfiguredEndpoint(values: RegistrationFormState): Promis
   return 'remote';
 }
 
-export function RegistrationForm({ initialCategories = [] }: RegistrationFormProps) {
+export function RegistrationForm({ initialCategory = '' }: RegistrationFormProps) {
   const baseId = useId();
   const [values, setValues] = useState<RegistrationFormState>(() => ({
     ...INITIAL_STATE,
-    creativeCategories: initialCategories,
+    creativeCategory: initialCategory,
   }));
   const [step, setStep] = useState<number>(1);
   const [showAllMode, setShowAllMode] = useState(false);
@@ -193,7 +194,7 @@ export function RegistrationForm({ initialCategories = [] }: RegistrationFormPro
   } | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const toggleCheckbox = (field: 'creativeCategories' | 'connectTopics', option: string) => {
+  const toggleCheckbox = (field: 'connectTopics', option: string) => {
     setValues((prev) => {
       const exists = prev[field].includes(option);
       const nextList = exists
@@ -207,7 +208,7 @@ export function RegistrationForm({ initialCategories = [] }: RegistrationFormPro
   };
 
   const handleFieldChange = (
-    field: Exclude<keyof RegistrationFormState, 'creativeCategories' | 'connectTopics'>,
+    field: Exclude<keyof RegistrationFormState, 'connectTopics'>,
     value: string
   ) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -623,43 +624,45 @@ export function RegistrationForm({ initialCategories = [] }: RegistrationFormPro
 
         {(showAllMode || step === 2) && (
           <div className="space-y-8">
-            <fieldset>
-              <legend className="text-sm font-semibold text-[var(--color-ink)] sm:text-base">
-                {REGISTRATION_FORM_CONTENT.questions.creativeCategories}{' '}
+            <div>
+              <label
+                htmlFor={`${baseId}-creativeCategory`}
+                className="block text-sm font-semibold text-[var(--color-ink)] sm:text-base"
+              >
+                {REGISTRATION_FORM_CONTENT.questions.creativeCategory}{' '}
                 <span className="text-[var(--color-accent)]">*</span>
                 <span className="ml-2 text-xs font-normal text-[var(--color-ink-muted)]">
-                  (Required — select one or more)
+                  (Required)
                 </span>
-              </legend>
-              <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-                {REGISTRATION_FORM_CONTENT.creativeCategoryOptions.map((option) => {
-                  const checked = values.creativeCategories.includes(option);
-                  return (
-                    <label
-                      key={option}
-                      className={`flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition-colors duration-200 ${
-                        checked
-                          ? 'border-[var(--color-accent)] bg-white text-[var(--color-ink)] shadow-sm'
-                          : 'border-[var(--color-paper-border)] bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:border-[var(--color-ink)]/40 hover:text-[var(--color-ink)]'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleCheckbox('creativeCategories', option)}
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-accent)]"
-                      />
-                      <span>{option}</span>
-                    </label>
-                  );
-                })}
+              </label>
+              <div className="relative mt-2">
+                <select
+                  id={`${baseId}-creativeCategory`}
+                  name="creativeCategory"
+                  required
+                  value={values.creativeCategory}
+                  onChange={(e) => handleFieldChange('creativeCategory', e.target.value)}
+                  aria-invalid={Boolean(errors.creativeCategory)}
+                  className="w-full min-h-[48px] cursor-pointer appearance-none rounded-xl border border-[var(--color-paper-border)] bg-white py-3 pr-11 pl-4 text-sm text-[var(--color-ink)] transition-colors duration-200 focus:border-[var(--color-ink)] sm:text-base"
+                >
+                  <option value="">Select your creative category</option>
+                  {REGISTRATION_FORM_CONTENT.creativeCategoryOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted)]"
+                  aria-hidden="true"
+                />
               </div>
-              {errors.creativeCategories ? (
-                <p className="mt-2 text-xs font-medium text-[var(--color-accent)]">
-                  {errors.creativeCategories}
+              {errors.creativeCategory ? (
+                <p className="mt-1.5 text-xs font-medium text-[var(--color-accent)]">
+                  {errors.creativeCategory}
                 </p>
               ) : null}
-            </fieldset>
+            </div>
 
             <div>
               <label
@@ -724,34 +727,60 @@ export function RegistrationForm({ initialCategories = [] }: RegistrationFormPro
 
         {(showAllMode || step === 3) && (
           <div className="space-y-6">
-            <div>
-              <label
-                htmlFor={`${baseId}-whyJoin`}
-                className="block text-sm font-semibold text-[var(--color-ink)]"
-              >
+            <fieldset>
+              <legend className="text-sm font-semibold text-[var(--color-ink)] sm:text-base">
                 {REGISTRATION_FORM_CONTENT.questions.whyJoin}{' '}
                 <span className="text-[var(--color-accent)]">*</span>
                 <span className="ml-2 text-xs font-normal text-[var(--color-ink-muted)]">
                   (Required)
                 </span>
-              </label>
-              <textarea
-                id={`${baseId}-whyJoin`}
-                name="whyJoin"
-                rows={4}
-                required
-                placeholder="Tell us what inspires you to join our creative community"
-                value={values.whyJoin}
-                onChange={(e) => handleFieldChange('whyJoin', e.target.value)}
+              </legend>
+              <div
+                className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2"
+                role="radiogroup"
                 aria-invalid={Boolean(errors.whyJoin)}
-                className={inputClass}
-              />
+              >
+                {REGISTRATION_FORM_CONTENT.whyJoinOptions.map((option) => {
+                  const selected = values.whyJoin === option.title;
+                  return (
+                    <label
+                      key={option.number}
+                      className={`group flex min-h-[48px] cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition-colors duration-200 focus-within:ring-2 focus-within:ring-[var(--color-ink)] focus-within:ring-offset-2 ${
+                        selected
+                          ? 'border-[var(--color-accent)] bg-white text-[var(--color-ink)] shadow-sm'
+                          : 'border-[var(--color-paper-border)] bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:border-[var(--color-ink)]/40 hover:text-[var(--color-ink)]'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="whyJoin"
+                        value={option.title}
+                        checked={selected}
+                        required
+                        onChange={() => handleFieldChange('whyJoin', option.title)}
+                        className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-accent)]"
+                      />
+                      <span className="flex-1">
+                        <span className="block font-mono text-xs font-bold tracking-[0.16em] text-[var(--color-accent)]">
+                          {option.number}
+                        </span>
+                        <span className="mt-1 block text-sm font-semibold text-[var(--color-ink)]">
+                          {option.title}
+                        </span>
+                        <span className="mt-1 block text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                          {option.description}
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
               {errors.whyJoin ? (
-                <p className="mt-1.5 text-xs font-medium text-[var(--color-accent)]">
+                <p className="mt-2 text-xs font-medium text-[var(--color-accent)]">
                   {errors.whyJoin}
                 </p>
               ) : null}
-            </div>
+            </fieldset>
 
             <div>
               <label
@@ -844,7 +873,7 @@ export function RegistrationForm({ initialCategories = [] }: RegistrationFormPro
                 <div className="border-t border-[var(--color-paper-border)] pt-4">
                   <div className="flex items-center justify-between">
                     <dt className="font-semibold text-[var(--color-ink-muted)]">
-                      Creative Categories ({values.creativeCategories.length})
+                      Creative Category
                     </dt>
                     <button
                       type="button"
@@ -855,7 +884,7 @@ export function RegistrationForm({ initialCategories = [] }: RegistrationFormPro
                     </button>
                   </div>
                   <dd className="mt-1.5 text-[var(--color-ink)]">
-                    {values.creativeCategories.join('; ')}
+                    {values.creativeCategory}
                   </dd>
                 </div>
 

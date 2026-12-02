@@ -17,9 +17,14 @@ export function JoinPage() {
   const [searchParams] = useSearchParams();
   const requestedCategory = searchParams.get('category');
   const matchedCategory = requestedCategory
-    ? REGISTRATION_FORM_CONTENT.creativeCategoryOptions.find(
-        (opt) => opt.toLowerCase() === requestedCategory.toLowerCase()
-      )
+    ? REGISTRATION_FORM_CONTENT.creativeCategoryOptions.find((opt) => {
+        const requested = requestedCategory.toLowerCase();
+        const candidate = opt.toLowerCase();
+        if (requested === candidate || requested.includes(candidate)) {
+          return true;
+        }
+        return candidate.split('/').some((part) => requested.includes(part.trim()));
+      })
     : undefined;
 
   return (
@@ -90,7 +95,7 @@ export function JoinPage() {
             </div>
           </EditorialReveal>
 
-          <RegistrationForm initialCategories={matchedCategory ? [matchedCategory] : []} />
+          <RegistrationForm initialCategory={matchedCategory ?? ''} />
         </div>
       </section>
     </>
