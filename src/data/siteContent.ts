@@ -598,16 +598,6 @@ export const JOIN_CONTENT = {
     'Then you belong here!',
     'Community of Creatives welcomes individuals from different creative backgrounds who are willing to learn, grow, connect, collaborate and contribute to a vibrant creative community.',
   ],
-  whyJoinTitle: 'Why Join Us?',
-  whyJoinItems: [
-    'Connect with other creative individuals.',
-    'Showcase your talents and creative works.',
-    'Access training and empowerment programmes.',
-    'Discover jobs and career opportunities.',
-    'Build meaningful professional relationships.',
-    'Participate in projects, events and collaborations.',
-    'Learn, grow and develop your creative potential.',
-  ],
   nextStepTitle: 'Take the Next Step',
   nextStepBody:
     'Complete our membership registration form and become part of a community where your creativity is valued.',
@@ -683,39 +673,31 @@ export const REGISTRATION_FORM_CONTENT = {
   whyJoinOptions: [
     {
       number: '01',
-      title: 'Discover and connect creative talents.',
-      description:
-        'Bringing emerging and established voices into one welcoming creative collective.',
+      title: 'Connect with other creative individuals.',
     },
     {
       number: '02',
-      title: 'Provide training and empowerment opportunities.',
-      description:
-        'Equipping members with practical workshops, mentorship, and business acumen.',
+      title: 'Showcase your talents and creative works.',
     },
     {
       number: '03',
-      title: 'Promote creative works and talents.',
-      description:
-        'Giving original art, stories, sound, fashion, and design the visibility they deserve.',
+      title: 'Access training and empowerment programmes.',
     },
     {
       number: '04',
-      title: 'Connect members to jobs and career opportunities.',
-      description:
-        'Bridging creative skill with meaningful freelance, project, and career pathways.',
+      title: 'Discover jobs and career opportunities.',
     },
     {
       number: '05',
-      title: 'Encourage networking and collaboration.',
-      description:
-        'Sparking multidisciplinary projects across studios, stages, and digital media.',
+      title: 'Build meaningful professional relationships.',
     },
     {
       number: '06',
-      title: 'Organise creative programmes, events and initiatives.',
-      description:
-        'Hosting exhibitions, conferences, showcases, and community gatherings.',
+      title: 'Participate in projects, events and collaborations.',
+    },
+    {
+      number: '07',
+      title: 'Learn, grow and develop your creative potential.',
     },
   ],
   connectTopicOptions: [

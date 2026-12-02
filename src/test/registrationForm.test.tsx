@@ -61,7 +61,7 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
       )
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('radio', { name: /Discover and connect creative talents\./i }));
+    await user.click(screen.getByRole('radio', { name: /Connect with other creative individuals\./i }));
     const portfolioInput = screen.getByLabelText(
       /9\. Please share a link to your portfolio or social media page/i
     );
@@ -83,7 +83,7 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     expect(screen.getByRole('heading', { name: /Review Your Answers/i })).toBeInTheDocument();
     expect(screen.getByText('Ada Creative')).toBeInTheDocument();
     expect(screen.getByText('Product Designer')).toBeInTheDocument();
-    expect(screen.getByText('Discover and connect creative talents.')).toBeInTheDocument();
+    expect(screen.getByText('Connect with other creative individuals.')).toBeInTheDocument();
     expect(screen.getByText('https://ada.design')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Submit Registration/i }));
@@ -112,7 +112,7 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     ).toBeInTheDocument();
     expect(
       screen.getByRole('radio', {
-        name: /06.*Organise creative programmes, events and initiatives\./i,
+        name: /07.*Learn, grow and develop your creative potential\./i,
       })
     ).toBeInTheDocument();
     expect(

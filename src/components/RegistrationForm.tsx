@@ -745,7 +745,7 @@ export function RegistrationForm({ initialCategory = '' }: RegistrationFormProps
                   return (
                     <label
                       key={option.number}
-                      className={`group flex min-h-[48px] cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition-colors duration-200 focus-within:ring-2 focus-within:ring-[var(--color-ink)] focus-within:ring-offset-2 ${
+                      className={`group flex min-h-[56px] cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition-colors duration-200 focus-within:ring-2 focus-within:ring-[var(--color-ink)] focus-within:ring-offset-2 last:md:col-span-2 ${
                         selected
                           ? 'border-[var(--color-accent)] bg-white text-[var(--color-ink)] shadow-sm'
                           : 'border-[var(--color-paper-border)] bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:border-[var(--color-ink)]/40 hover:text-[var(--color-ink)]'
@@ -766,9 +766,6 @@ export function RegistrationForm({ initialCategory = '' }: RegistrationFormProps
                         </span>
                         <span className="mt-1 block text-sm font-semibold text-[var(--color-ink)]">
                           {option.title}
-                        </span>
-                        <span className="mt-1 block text-xs leading-relaxed text-[var(--color-ink-muted)]">
-                          {option.description}
                         </span>
                       </span>
                     </label>
