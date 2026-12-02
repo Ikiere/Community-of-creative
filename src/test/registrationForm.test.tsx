@@ -1,0 +1,101 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import { RegistrationForm } from '../components/RegistrationForm';
+
+describe('Membership Registration Form (Multi-step + All Questions Mode)', () => {
+  it('validates step 1 required fields before advancing', async () => {
+    const user = userEvent.setup();
+    render(<RegistrationForm />);
+
+    await user.click(screen.getByRole('button', { name: /Continue/i }));
+
+    const alert = screen.getByRole('alert');
+    expect(within(alert).getByText(/Please enter your full name\./i)).toBeInTheDocument();
+    expect(
+      within(alert).getByText(/Please enter your phone number or WhatsApp number\./i)
+    ).toBeInTheDocument();
+    expect(within(alert).getByText(/Please enter your email address\./i)).toBeInTheDocument();
+    expect(
+      within(alert).getByText(/Please enter the city and state you are based in\./i)
+    ).toBeInTheDocument();
+  });
+
+  it('walks through all 3 steps, reviews answers, and displays confirmation message', async () => {
+    const user = userEvent.setup();
+    render(<RegistrationForm />);
+
+    // Step 1: About You
+    await user.type(screen.getByLabelText(/1\. What is your full name\?/i), 'Ada Creative');
+    await user.type(
+      screen.getByLabelText(/2\. What is your phone number\/WhatsApp number\?/i),
+      '08137124748'
+    );
+    await user.type(screen.getByLabelText(/3\. What is your email address\?/i), 'ada@example.com');
+    await user.type(
+      screen.getByLabelText(/4\. What city and state are you based in\?/i),
+      'Lagos, Lagos State'
+    );
+    await user.click(screen.getByRole('button', { name: /Continue/i }));
+
+    // Step 2: Creative Practice
+    expect(
+      screen.getByText(/5\. What is your creative category\?/i)
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByLabelText(/App and Software Developers, Web Designers, Product Designers/i)
+    );
+    await user.click(screen.getByLabelText(/Membership and Registration/i));
+    await user.click(screen.getByRole('button', { name: /Continue/i }));
+
+    // Step 3: Your Story
+    await user.type(
+      screen.getByLabelText(/8\. Why would you like to join Community of Creatives\?/i),
+      'To connect, collaborate, and grow with fellow designers.'
+    );
+    const portfolioInput = screen.getByLabelText(
+      /9\. Please share a link to your portfolio or social media page/i
+    );
+    await user.type(portfolioInput, 'javascript:alert(1)');
+    await user.click(screen.getByRole('button', { name: /Review Answers/i }));
+
+    const alert = screen.getByRole('alert');
+    expect(
+      within(alert).getByText(/Please enter a valid URL starting with https:\/\/ or http:\/\/\./i)
+    ).toBeInTheDocument();
+
+    await user.clear(portfolioInput);
+    await user.type(portfolioInput, 'https://ada.design');
+    await user.click(screen.getByRole('button', { name: /Review Answers/i }));
+
+    // Step 4: Review Screen
+    expect(screen.getByRole('heading', { name: /Review Your Answers/i })).toBeInTheDocument();
+    expect(screen.getByText('Ada Creative')).toBeInTheDocument();
+    expect(screen.getByText('https://ada.design')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Submit Registration/i }));
+
+    expect(
+      screen.getByRole('heading', {
+        name: /Thank you for registering with Community of Creatives!/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/We have received your details and are excited to connect with you\./i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Frontend-Only Notice/i)).toBeInTheDocument();
+  });
+
+  it('supports switching to View All 10 Questions mode', async () => {
+    const user = userEvent.setup();
+    render(<RegistrationForm />);
+
+    await user.click(screen.getByRole('button', { name: /View All 10 Questions/i }));
+
+    expect(screen.getByLabelText(/1\. What is your full name\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/5\. What is your creative category\?/i)).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(/10\. Briefly tell us about yourself and your creative experience\./i)
+    ).toBeInTheDocument();
+  });
+});
