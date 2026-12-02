@@ -28,7 +28,7 @@ export function JoinPage() {
         eyebrow={JOIN_CONTENT.title}
         headline={JOIN_CONTENT.heading}
         paragraphs={JOIN_CONTENT.intro}
-        photo={CREATIVE_PHOTOS.musicianConcert}
+        photo={CREATIVE_PHOTOS.creativeWorkshop}
         theme="dark"
       />
 

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { EditorialPageHero, usePageMeta } from '../components/EditorialUI';
 import { EditorialReveal } from '../components/MotionPrimitives';
+import { SocialChannels } from '../components/SocialIcons';
 import { INTEGRATION_CONFIG } from '../config/integrations';
 import { CONTACT_CONTENT, CREATIVE_PHOTOS, SITE_META } from '../data/siteContent';
 
@@ -51,8 +52,6 @@ export function ContactPage() {
     data: EnquiryState;
     deliveredRemotely: boolean;
   } | null>(null);
-
-  const configuredSocials = INTEGRATION_CONFIG.socialLinks.filter((item) => Boolean(item.url));
 
   const handleCopy = async (value: string, field: 'email' | 'phone') => {
     if (!navigator.clipboard) {
@@ -226,33 +225,12 @@ export function ContactPage() {
                       </p>
                     </div>
 
-                    {/* Configurable Social Links */}
+                    {/* Configurable Social Links (Facebook, TikTok, YouTube & more) */}
                     <div className="py-6">
-                      <p className="text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-ink-muted)]">
+                      <p className="mb-3 text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-ink-muted)]">
                         Social Media
                       </p>
-                      {configuredSocials.length > 0 ? (
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {configuredSocials.map((s) => (
-                            <a
-                              key={s.id}
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-paper-border)] bg-white px-4 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-accent)]"
-                            >
-                              <span>{s.label}</span>
-                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </a>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted)]">
-                          Social media handles can be configured via{' '}
-                          <code className="rounded bg-white px-1.5 py-0.5">VITE_SOCIAL_*</code>{' '}
-                          environment variables when your official channels are ready.
-                        </p>
-                      )}
+                      <SocialChannels variant="light" />
                     </div>
                   </div>
                 </div>

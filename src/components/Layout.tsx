@@ -2,9 +2,9 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'motion/react';
-import { INTEGRATION_CONFIG } from '../config/integrations';
 import { CREATIVE_CATEGORIES, NAV_ITEMS, SITE_META } from '../data/siteContent';
 import { BrandMark } from './BrandMark';
+import { SocialChannels } from './SocialIcons';
 
 interface LayoutProps {
   children: ReactNode;
@@ -48,8 +48,6 @@ export function Layout({ children }: LayoutProps) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
-
-  const configuredSocials = INTEGRATION_CONFIG.socialLinks.filter((item) => Boolean(item.url));
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-background)] text-[var(--color-text-primary)]">
@@ -308,33 +306,10 @@ export function Layout({ children }: LayoutProps) {
               </div>
 
               <div className="mt-6">
-                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-bronze)]">
+                <p className="mb-3 text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-bronze)]">
                   Social Channels
                 </p>
-                {configuredSocials.length > 0 ? (
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {configuredSocials.map((social) => (
-                      <a
-                        key={social.id}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full border border-[var(--color-border)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-silver)] hover:border-[var(--color-silver)] hover:text-[var(--color-platinum)]"
-                      >
-                        <span>{social.label}</span>
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="mt-2 text-xs text-[var(--color-text-secondary)]">
-                    Social links are configurable via <code className="text-[var(--color-silver)]">VITE_SOCIAL_*</code>. Reach us directly via{' '}
-                    <Link to="/contact" className="underline underline-offset-4 hover:text-[var(--color-platinum)]">
-                      Contact Us
-                    </Link>
-                    .
-                  </p>
-                )}
+                <SocialChannels variant="dark" />
               </div>
             </div>
           </div>

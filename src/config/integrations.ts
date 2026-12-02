@@ -1,25 +1,32 @@
 /**
- * Frontend-only integration configuration.
+ * Frontend-only & Vercel-ready integration configuration.
  *
- * Configure real endpoints and social links via Vite environment variables
- * (e.g. in `.env.local` locally or Vercel Project Settings -> Environment Variables).
- *
- * Google Forms integration guide:
- * 1. Open your Google Form -> Send -> inspect form HTML or pre-filled link to get:
- *    - Form action URL: https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
- *    - Field entry IDs (entry.123456789) for questions 1-10.
- * 2. Set `VITE_REGISTRATION_MODE=google-forms` and `VITE_REGISTRATION_ENDPOINT=<formResponse URL>`,
- *    plus the corresponding `VITE_GF_ENTRY_*` variables, OR set `VITE_REGISTRATION_MODE=json`
- *    with a custom backend / Formspree / serverless webhook URL in `VITE_REGISTRATION_ENDPOINT`.
+ * Configure real endpoints, YouTube sync, and social links via environment variables
+ * (in `.env.local` locally or Vercel Project Settings -> Environment Variables).
  */
 
 export type RegistrationSubmissionMode = 'unconfigured' | 'json' | 'google-forms';
 
+export type SocialPlatformId =
+  | 'facebook'
+  | 'tiktok'
+  | 'youtube'
+  | 'instagram'
+  | 'x'
+  | 'linkedin';
+
 export interface SocialLinkConfig {
-  id: 'instagram' | 'x' | 'youtube' | 'linkedin';
+  id: SocialPlatformId;
   label: string;
+  envKey: string;
   url: string;
+  featured: boolean;
 }
+
+const youtubeUrl =
+  (import.meta.env.VITE_SOCIAL_YOUTUBE as string | undefined)?.trim() ||
+  (import.meta.env.VITE_YOUTUBE_CHANNEL_URL as string | undefined)?.trim() ||
+  '';
 
 export const INTEGRATION_CONFIG = {
   registration: {
@@ -42,26 +49,52 @@ export const INTEGRATION_CONFIG = {
   contact: {
     endpoint: (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() || '',
   },
+  youtube: {
+    channelUrl: youtubeUrl,
+    syncEndpoint: '/api/youtube',
+  },
   socialLinks: [
     {
-      id: 'instagram' as const,
-      label: 'Instagram',
-      url: (import.meta.env.VITE_SOCIAL_INSTAGRAM as string | undefined)?.trim() || '',
+      id: 'facebook',
+      label: 'Facebook',
+      envKey: 'VITE_SOCIAL_FACEBOOK',
+      url: (import.meta.env.VITE_SOCIAL_FACEBOOK as string | undefined)?.trim() || '',
+      featured: true,
     },
     {
-      id: 'x' as const,
-      label: 'X / Twitter',
-      url: (import.meta.env.VITE_SOCIAL_X as string | undefined)?.trim() || '',
+      id: 'tiktok',
+      label: 'TikTok',
+      envKey: 'VITE_SOCIAL_TIKTOK',
+      url: (import.meta.env.VITE_SOCIAL_TIKTOK as string | undefined)?.trim() || '',
+      featured: true,
     },
     {
-      id: 'youtube' as const,
+      id: 'youtube',
       label: 'YouTube',
-      url: (import.meta.env.VITE_SOCIAL_YOUTUBE as string | undefined)?.trim() || '',
+      envKey: 'VITE_SOCIAL_YOUTUBE',
+      url: youtubeUrl,
+      featured: true,
     },
     {
-      id: 'linkedin' as const,
+      id: 'instagram',
+      label: 'Instagram',
+      envKey: 'VITE_SOCIAL_INSTAGRAM',
+      url: (import.meta.env.VITE_SOCIAL_INSTAGRAM as string | undefined)?.trim() || '',
+      featured: false,
+    },
+    {
+      id: 'x',
+      label: 'X / Twitter',
+      envKey: 'VITE_SOCIAL_X',
+      url: (import.meta.env.VITE_SOCIAL_X as string | undefined)?.trim() || '',
+      featured: false,
+    },
+    {
+      id: 'linkedin',
       label: 'LinkedIn',
+      envKey: 'VITE_SOCIAL_LINKEDIN',
       url: (import.meta.env.VITE_SOCIAL_LINKEDIN as string | undefined)?.trim() || '',
+      featured: false,
     },
   ] satisfies SocialLinkConfig[],
 };

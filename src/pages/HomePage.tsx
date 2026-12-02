@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { ActionLink, EditorialCtaBand, usePageMeta } from '../components/EditorialUI';
 import { EditorialReveal, ParallaxFrame, ResponsivePhoto } from '../components/MotionPrimitives';
+import { YouTubeShowcase } from '../components/YouTubeShowcase';
 import {
   CREATIVE_CATEGORIES,
   CREATIVE_PHOTOS,
@@ -472,7 +473,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. JOIN THE COMMUNITY */}
+      {/* 8. YOUTUBE VIDEOS — Auto-Synced Channel Showcase */}
+      <YouTubeShowcase />
+
+      {/* 9. JOIN THE COMMUNITY */}
       <EditorialCtaBand headline={HOME_CONTENT.closingCallout} />
     </>
   );

@@ -26,16 +26,18 @@ describe('Membership Registration Form (Multi-step + All Questions Mode)', () =>
     render(<RegistrationForm />);
 
     // Step 1: About You
-    await user.type(screen.getByLabelText(/1\. What is your full name\?/i), 'Ada Creative');
-    await user.type(
-      screen.getByLabelText(/2\. What is your phone number\/WhatsApp number\?/i),
-      '08137124748'
+    await user.click(screen.getByLabelText(/1\. What is your full name\?/i));
+    await user.paste('Ada Creative');
+    await user.click(
+      screen.getByLabelText(/2\. What is your phone number\/WhatsApp number\?/i)
     );
-    await user.type(screen.getByLabelText(/3\. What is your email address\?/i), 'ada@example.com');
-    await user.type(
-      screen.getByLabelText(/4\. What city and state are you based in\?/i),
-      'Lagos, Lagos State'
+    await user.paste('08137124748');
+    await user.click(screen.getByLabelText(/3\. What is your email address\?/i));
+    await user.paste('ada@example.com');
+    await user.click(
+      screen.getByLabelText(/4\. What city and state are you based in\?/i)
     );
+    await user.paste('Lagos, Lagos State');
     await user.click(screen.getByRole('button', { name: /Continue/i }));
 
     // Step 2: Creative Practice

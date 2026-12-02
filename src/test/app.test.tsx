@@ -13,7 +13,7 @@ function renderAtRoute(initialEntry = '/') {
 }
 
 describe('Community of Creatives redesigned pages and routing', () => {
-  it('renders the redesigned Home page with creative collage photography and editorial sections', () => {
+  it('renders the redesigned Home page with creative collage photography and editorial sections', async () => {
     renderAtRoute('/');
     expect(
       screen.getByRole('heading', { level: 1, name: /YOUR CREATIVITY HAS A PLACE HERE!/i })
@@ -27,6 +27,12 @@ describe('Community of Creatives redesigned pages and routing', () => {
     expect(screen.getByText(/YOUR TALENT HAS POTENTIAL\. LET'S DEVELOP IT\./i)).toBeInTheDocument();
     expect(screen.getByText(/YOUR NEXT OPPORTUNITY COULD START HERE\./i)).toBeInTheDocument();
     expect(screen.getByText(/WHERE CREATIVE MINDS COME TOGETHER\./i)).toBeInTheDocument();
+    expect(screen.getByText(/WATCH OUR CREATIVES/i)).toBeInTheDocument();
+    expect(screen.getAllByText('Facebook').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('TikTok').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('YouTube').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Configure VITE_SOCIAL_FACEBOOK/i)).not.toBeInTheDocument();
+    expect(await screen.findByText(/Connect Your YouTube Channel URL/i)).toBeInTheDocument();
 
     // Verify photography renders with descriptive alt attributes
     const images = screen.getAllByRole('img');
